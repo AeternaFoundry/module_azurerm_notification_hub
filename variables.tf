@@ -20,6 +20,11 @@ Optional:
         - vapid_public_key (required)
     - gcm_credential (block):
         - api_key (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -42,6 +47,12 @@ EOT
     }))
     gcm_credential = optional(object({
       api_key = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

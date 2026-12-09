@@ -33,5 +33,15 @@ resource "azurerm_notification_hub" "notification_hubs" {
       api_key = gcm_credential.value.api_key
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
